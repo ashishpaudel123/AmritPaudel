@@ -480,7 +480,7 @@ export function DigitalMarketingPortfolio({
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
         <Button
           variant="outline"
           size="sm"
@@ -530,7 +530,7 @@ export function DigitalMarketingPortfolio({
         </div>
 
         {/* Case Studies Grid */}
-        <div className="grid lg:grid-cols-2 gap-8 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
           {filteredProjects.map((project) => {
             const stats = getSummaryStats(project);
             return (

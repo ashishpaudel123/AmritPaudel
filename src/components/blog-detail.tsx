@@ -403,9 +403,9 @@ export function BlogDetail({
           </nav>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Article Column */}
-          <article className="lg:col-span-8 space-y-8">
+          <article className="lg:col-span-8 min-w-0 space-y-8">
             <header className="bg-white dark:bg-[#141412] rounded-2xl border border-stone-200/90 dark:border-stone-800 overflow-hidden">
               <div className="aspect-[16/9] overflow-hidden bg-stone-200 dark:bg-stone-800">
                 <img
@@ -538,7 +538,7 @@ export function BlogDetail({
           </article>
 
           {/* Sidebar */}
-          <aside className="lg:col-span-4">
+          <aside className="lg:col-span-4 min-w-0">
             <div className="sticky top-24 space-y-6">
               {tocItems.length > 0 && (
                 <div className="bg-white dark:bg-[#141412] rounded-2xl border border-stone-200/90 dark:border-stone-800 p-6">

@@ -246,7 +246,7 @@ export function GraphicsDesignPortfolio({
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
         <Button
           variant="outline"
           size="sm"
@@ -353,7 +353,7 @@ export function GraphicsDesignPortfolio({
         )}
 
         {/* Tools & CTA Split */}
-        <div className="grid md:grid-cols-12 gap-6 items-center bg-white dark:bg-[#141412] rounded-2xl border border-stone-200/90 dark:border-stone-800 p-7 sm:p-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-white dark:bg-[#141412] rounded-2xl border border-stone-200/90 dark:border-stone-800 p-7 sm:p-10">
           <div className="md:col-span-7 space-y-3">
             <p className="font-mono-num text-xs uppercase tracking-wider text-stone-500 dark:text-stone-400">
               Tools & Production

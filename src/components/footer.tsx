@@ -1,7 +1,6 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { services } from "@/lib/utils";
 import { Mail, Phone, MapPin, ArrowUp } from "lucide-react";
-import logo from "@/assets/logo.png";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -40,11 +39,11 @@ export function Footer() {
 
   return (
     <footer className="bg-[#141412] text-[#F4F1EA] border-t border-stone-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
         {/* Main Footer Content */}
-        <div className="py-14 md:py-16 grid sm:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div className="py-12 md:py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand & Contact */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 min-w-0 space-y-5">
             <a
               href="/"
               onClick={(e) => {
@@ -52,9 +51,21 @@ export function Footer() {
                 navigate("/");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className="inline-flex items-center rounded-md bg-[#FAF8F5] px-3 py-1.5"
+              className="inline-flex items-center gap-2.5"
             >
-              <img className="w-36 h-auto" src={logo} alt="Amritya" />
+              <img
+                src="/favicon.png"
+                alt="Amritya mark"
+                className="w-7 h-7 object-contain"
+              />
+              <div className="leading-none">
+                <span className="block text-lg font-bold tracking-[-0.03em] text-[#F06437]">
+                  Amritya
+                </span>
+                <span className="block text-[10px] font-medium tracking-[0.06em] uppercase text-stone-400 mt-0.5">
+                  Digital Marketing
+                </span>
+              </div>
             </a>
 
             <p className="text-sm text-stone-400 max-w-sm leading-relaxed">
@@ -65,32 +76,32 @@ export function Footer() {
             <div className="space-y-2.5 text-sm">
               <a
                 href="mailto:paudelamrit2060@gmail.com"
-                className="flex items-center gap-2.5 text-stone-300 hover:text-[#F06437] transition-colors"
+                className="flex items-center gap-2.5 text-stone-300 hover:text-[#38A866] transition-colors"
               >
-                <Mail className="w-4 h-4 text-[#F06437] flex-shrink-0" />
-                <span>paudelamrit2060@gmail.com</span>
+                <Mail className="w-4 h-4 text-[#38A866] flex-shrink-0" />
+                <span className="break-all">paudelamrit2060@gmail.com</span>
               </a>
               <a
                 href="tel:+9779865846429"
-                className="flex items-center gap-2.5 text-stone-300 hover:text-[#F06437] transition-colors font-mono-num"
+                className="flex items-center gap-2.5 text-stone-300 hover:text-[#38A866] transition-colors font-mono-num"
               >
-                <Phone className="w-4 h-4 text-[#F06437] flex-shrink-0" />
+                <Phone className="w-4 h-4 text-[#38A866] flex-shrink-0" />
                 <span>+977 9865846429</span>
               </a>
               <a
                 href="https://maps.app.goo.gl/icKGjmbH3DqCEVqRA"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 text-stone-300 hover:text-[#F06437] transition-colors"
+                className="flex items-center gap-2.5 text-stone-300 hover:text-[#38A866] transition-colors"
               >
-                <MapPin className="w-4 h-4 text-[#F06437] flex-shrink-0" />
+                <MapPin className="w-4 h-4 text-[#38A866] flex-shrink-0" />
                 <span>New Baneshwor, Kathmandu 44600, Nepal</span>
               </a>
             </div>
           </div>
 
           {/* Services */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 min-w-0">
             <h4 className="font-mono-num text-xs uppercase tracking-widest text-stone-400 mb-4">
               Services
             </h4>
@@ -98,7 +109,7 @@ export function Footer() {
               {services.slice(0, 6).map((service) => (
                 <li key={service.id}>
                   <a
-                    href={`/#services`}
+                    href="/#services"
                     onClick={(e) => handleSectionClick(e, "services")}
                     className="text-stone-300 hover:text-white transition-colors"
                   >
@@ -110,7 +121,7 @@ export function Footer() {
           </div>
 
           {/* Navigation */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 min-w-0">
             <h4 className="font-mono-num text-xs uppercase tracking-widest text-stone-400 mb-4">
               Navigation
             </h4>
@@ -130,7 +141,7 @@ export function Footer() {
           </div>
 
           {/* Connect */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="lg:col-span-2 min-w-0 space-y-4">
             <h4 className="font-mono-num text-xs uppercase tracking-widest text-stone-400">
               Connect
             </h4>
@@ -151,7 +162,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="py-6 border-t border-stone-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-stone-400">
+        <div className="py-5 border-t border-stone-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-stone-400">
           <p>
             © {currentYear} Amritya · Designed & Developed by Ashish Paudel
           </p>
@@ -159,7 +170,7 @@ export function Footer() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 text-stone-300 hover:text-white transition-colors cursor-pointer sm:mr-14"
+            className="inline-flex items-center gap-1.5 text-stone-300 hover:text-white transition-colors cursor-pointer"
           >
             <span>Back to top</span>
             <ArrowUp className="w-3.5 h-3.5" />

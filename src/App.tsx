@@ -144,7 +144,7 @@ function AppContent() {
 
   return (
     <>
-      <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+      <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
         <Header />
         <Routes>
           <Route path="/" element={<HomePage />} />

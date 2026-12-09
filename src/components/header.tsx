@@ -18,7 +18,6 @@ import {
 } from "./ui/dropdown-menu";
 import { ModeToggle } from "./mode-toggle";
 import { useContactModal } from "../hooks/use-contact-modal";
-import logo from "@/assets/logo.png";
 
 export function Header() {
   const { openModal } = useContactModal();
@@ -34,17 +33,13 @@ export function Header() {
     setIsMobileMenuOpen(false);
 
     if (location.pathname === "/") {
-      const element = document.getElementById(section);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
+      document.getElementById(section)?.scrollIntoView({ behavior: "smooth" });
     } else {
       navigate("/");
       setTimeout(() => {
-        const element = document.getElementById(section);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
+        document
+          .getElementById(section)
+          ?.scrollIntoView({ behavior: "smooth" });
       }, 100);
     }
   };
@@ -78,19 +73,29 @@ export function Header() {
     "inline-flex h-9 items-center px-3 py-2 text-sm font-medium text-stone-600 dark:text-stone-300 transition-colors hover:text-stone-950 dark:hover:text-white focus:outline-none";
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-[100] w-full border-b border-stone-200/80 dark:border-stone-800/80 bg-[#FAF8F5]/90 dark:bg-[#0F0F0E]/90 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="fixed top-0 left-0 right-0 z-[100] w-full border-b border-stone-200/80 dark:border-stone-800/80 bg-[#FAF8F5]/95 dark:bg-[#0F0F0E]/95 backdrop-blur-md">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="flex h-16 items-center justify-between gap-4">
-          {/* Logo */}
-          <div className="flex items-center flex-shrink-0">
-            <a
-              href="/"
-              onClick={handleHomeClick}
-              className="inline-flex items-center rounded-md dark:bg-[#FAF8F5] dark:px-2.5 dark:py-1 transition-opacity hover:opacity-90"
-            >
-              <img className="w-32 sm:w-36 h-auto" src={logo} alt="Amritya" />
-            </a>
-          </div>
+          {/* Brand Lockup */}
+          <a
+            href="/"
+            onClick={handleHomeClick}
+            className="inline-flex items-center gap-2.5 flex-shrink-0 group"
+          >
+            <img
+              src="/favicon.png"
+              alt="Amritya mark"
+              className="w-7 h-7 object-contain"
+            />
+            <div className="leading-none">
+              <span className="block text-lg font-bold tracking-[-0.03em] text-[#E04D1F] dark:text-[#F06437]">
+                Amritya
+              </span>
+              <span className="block text-[10px] font-medium tracking-[0.06em] uppercase text-stone-600 dark:text-stone-400 mt-0.5">
+                Digital Marketing
+              </span>
+            </div>
+          </a>
 
           {/* Desktop Navigation */}
           <div className="hidden xl:flex items-center justify-center">
@@ -119,7 +124,7 @@ export function Header() {
                     Services
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <div className="grid w-[540px] grid-cols-2 gap-6 p-5 bg-white dark:bg-[#171715]">
+                    <div className="grid w-[520px] grid-cols-2 gap-6 p-5 bg-white dark:bg-[#171715]">
                       <div>
                         <p className="mb-2.5 px-2 text-xs font-medium uppercase tracking-wider text-stone-400 dark:text-stone-500">
                           Marketing & Design
@@ -128,7 +133,7 @@ export function Header() {
                           {marketingServices.map((service) => (
                             <li key={service.name}>
                               <NavigationMenuLink
-                                className="block select-none rounded-md px-2.5 py-2 text-sm font-medium text-stone-700 dark:text-stone-200 transition-colors hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-[#E04D1F] dark:hover:text-[#F06437]"
+                                className="block select-none rounded-md px-2.5 py-2 text-sm font-medium text-stone-700 dark:text-stone-200 transition-colors hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-[#1B6B3A] dark:hover:text-[#38A866]"
                                 href={`/#${service.section}`}
                                 onClick={(e) =>
                                   handleSectionClick(e, service.section)
@@ -148,7 +153,7 @@ export function Header() {
                           {consultingServices.map((service) => (
                             <li key={service.name}>
                               <NavigationMenuLink
-                                className="block select-none rounded-md px-2.5 py-2 text-sm font-medium text-stone-700 dark:text-stone-200 transition-colors hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-[#E04D1F] dark:hover:text-[#F06437]"
+                                className="block select-none rounded-md px-2.5 py-2 text-sm font-medium text-stone-700 dark:text-stone-200 transition-colors hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-[#1B6B3A] dark:hover:text-[#38A866]"
                                 href={`/#${service.section}`}
                                 onClick={(e) =>
                                   handleSectionClick(e, service.section)
@@ -204,7 +209,7 @@ export function Header() {
           </div>
 
           {/* Right Actions */}
-          <div className="flex items-center flex-shrink-0 gap-2.5">
+          <div className="flex items-center flex-shrink-0 gap-2">
             <ModeToggle />
             <Button
               onClick={() => openModal("Get Free Consultation")}
@@ -244,7 +249,7 @@ export function Header() {
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="xl:hidden border-t border-stone-200 dark:border-stone-800 bg-[#FAF8F5] dark:bg-[#0F0F0E]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-1">
+          <div className="max-w-[1360px] mx-auto px-5 py-4 space-y-1">
             <a
               href="/"
               onClick={handleHomeClick}

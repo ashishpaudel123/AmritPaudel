@@ -5,31 +5,28 @@ export function CollabSection() {
     {
       name: "VizaNation",
       role: "Social Media & Ads",
-      logo: "collab/vnation.png",
+      logo: "/collab/vnation.png",
       url: "https://www.facebook.com/profile.php?id=61571326718352",
     },
     {
       name: "getjobnepal.com",
       role: "Recruitment Creatives",
-      logo: "collab/getjob.png",
+      logo: "/collab/getjob.png",
       url: "https://www.facebook.com/getjobnep",
     },
     {
       name: "VizaNation Dhangadhi",
       role: "Consultancy Campaigns",
-      logo: "collab/vnation-dhangadhi.png",
+      logo: "/collab/vnation-dhangadhi.png",
       url: "https://www.facebook.com/profile.php?id=61574117789962",
     },
   ];
 
   return (
-    <section className="py-14 md:py-16 bg-[#F4EFE8] dark:bg-[#171715] border-y border-stone-200/80 dark:border-stone-800/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          className="flex flex-col lg:flex-row lg:items-center justify-between gap-8"
-          data-aos="fade-up"
-        >
-          <div className="lg:max-w-xs space-y-1.5">
+    <section className="py-12 md:py-14 bg-[#F4EFE8] dark:bg-[#171715] border-y border-stone-200/80 dark:border-stone-800/80">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-10">
+          <div className="lg:max-w-xs space-y-1">
             <p className="font-mono-num text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400">
               Collaborations
             </p>
@@ -38,7 +35,7 @@ export function CollabSection() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 flex-1 lg:max-w-3xl">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1 lg:max-w-3xl">
             {companies.map((company) => (
               <a
                 key={company.name}
@@ -59,7 +56,7 @@ export function CollabSection() {
                     <p className="text-sm font-semibold text-stone-900 dark:text-stone-100 truncate">
                       {company.name}
                     </p>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-[#E04D1F] dark:group-hover:text-[#F06437] flex-shrink-0 transition-colors" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-[#1B6B3A] dark:group-hover:text-[#38A866] flex-shrink-0 transition-colors" />
                   </div>
                   <p className="text-xs text-stone-500 dark:text-stone-400 truncate">
                     {company.role}
