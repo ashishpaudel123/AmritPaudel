@@ -1,162 +1,201 @@
-import { Button } from "./ui/button";
-import { Badge } from "./ui/badge";
-import { CheckCircle } from "lucide-react";
 import { useState } from "react";
+import { ArrowUpRight, Plus, Minus } from "lucide-react";
+import { Button } from "./ui/button";
 import { services } from "@/lib/utils";
+import { useContactModal } from "../hooks/use-contact-modal";
 
 interface ServicesSectionProps {
   onServiceClick?: (serviceId: number) => void;
 }
 
-export function ServicesSection({}: ServicesSectionProps) {
+export function ServicesSection({ onServiceClick }: ServicesSectionProps) {
+  void onServiceClick;
   const [visibleCount, setVisibleCount] = useState(6);
-  const hasMoreServices = services.length > visibleCount;
+  const { openModal } = useContactModal();
+  const isExpanded = visibleCount >= services.length;
 
-  const moreServices = () => {
-    setVisibleCount(services.length);
+  const toggleServices = () => {
+    setVisibleCount(isExpanded ? 6 : services.length);
   };
+
+  const processSteps = [
+    {
+      step: "01",
+      title: "Discovery & Strategy",
+      description:
+        "We start with your goals, audience, and current channels to define a focused roadmap built around real outcomes.",
+    },
+    {
+      step: "02",
+      title: "Design & Content",
+      description:
+        "Clean visual systems and purposeful copy crafted to match your brand voice and earn attention.",
+    },
+    {
+      step: "03",
+      title: "Campaign Execution",
+      description:
+        "Structured launch across social channels, Meta Ads Manager, and search—configured for clean tracking.",
+    },
+    {
+      step: "04",
+      title: "Optimization & Support",
+      description:
+        "Ongoing performance analysis, creative iteration, and transparent reporting to compound your growth.",
+    },
+  ];
 
   return (
     <section
       id="services"
-      className="py-20 bg-slate-50 dark:bg-slate-800 relative overflow-hidden"
+      className="py-20 md:py-28 bg-[#FAF8F5] dark:bg-[#0F0F0E] border-t border-stone-200/80 dark:border-stone-800/80"
     >
-      {/* Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-orange-400/20 to-green-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-gradient-to-r from-lime-400/20 to-orange-500/20 rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="container mx-auto px-4 relative">
-        {/* Section Header */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Asymmetric Section Header */}
         <div
-          className="text-center mb-16"
+          className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-14"
           data-aos="fade-up"
-          data-aos-duration="800"
         >
-          <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200 mb-4">
-            My Services
-          </Badge>
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6">
-            Comprehensive Digital Marketing
-            <span className="bg-orange-600 bg-clip-text text-transparent">
-              Solutions
-            </span>
-          </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
-            From strategy to execution, I provide end-to-end digital marketing
-            services that drive real results and measurable growth for your
-            business.
-          </p>
+          <div className="lg:col-span-7 space-y-3">
+            <p className="font-mono-num text-xs uppercase tracking-widest text-[#E04D1F] dark:text-[#F06437]">
+              02 / Services
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.025em] leading-[1.12] text-stone-950 dark:text-[#F4F1EA]">
+              Focused digital marketing &{" "}
+              <span className="font-serif-display italic font-normal text-[#E04D1F] dark:text-[#F06437]">
+                design solutions.
+              </span>
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-base text-stone-600 dark:text-stone-400 leading-relaxed">
+              From initial strategy to campaign execution, each engagement is
+              structured around clarity, brand consistency, and measurable
+              business growth.
+            </p>
+          </div>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {services.slice(0, visibleCount).map((service, index) => (
-            <div
-              key={index}
-              className="group relative bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-lg border border-slate-200 dark:border-slate-700 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
-              data-aos="flip-left"
-              data-aos-delay={(index % 3) * 500}
-            >
-              {/* Icon */}
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-orange-500 to-orange-700 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
-                <service.icon className="w-8 h-8 text-white" />
-              </div>
-
-              {/* Content */}
-              <div className="space-y-4">
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
-                  {service.title}
-                </h3>
-                <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  {service.description}
-                </p>
-
-                {/* Features List */}
-                <ul className="space-y-2">
-                  {service.features.map((feature, featureIndex) => (
-                    <li
-                      key={featureIndex}
-                      className="flex items-center text-sm text-slate-700 dark:text-slate-300"
-                    >
-                      <CheckCircle className="w-4 h-4 text-orange-500 mr-2 flex-shrink-0" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Hover Gradient Border */}
+        {/* Architectural Hairline Services Grid */}
+        <div
+          className="grid md:grid-cols-2 lg:grid-cols-3 border-t border-l border-stone-200 dark:border-stone-800 bg-white dark:bg-[#141412]"
+          data-aos="fade-up"
+          data-aos-delay="80"
+        >
+          {services.slice(0, visibleCount).map((service, index) => {
+            const Icon = service.icon;
+            return (
               <div
-                className={`absolute inset-0 bg-gradient-to-r ${service.gradient} rounded-2xl opacity-0 group-hover:opacity-10 transition-opacity duration-300 pointer-events-none`}
-              ></div>
-            </div>
-          ))}
+                key={service.id}
+                className="group flex flex-col justify-between p-7 sm:p-8 border-r border-b border-stone-200 dark:border-stone-800 transition-colors duration-200 hover:bg-[#FAF8F5] dark:hover:bg-[#191917]"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="font-mono-num text-xs text-stone-400 dark:text-stone-500">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div className="w-9 h-9 rounded-lg bg-stone-100 dark:bg-stone-800/80 flex items-center justify-center text-stone-700 dark:text-stone-300 group-hover:text-[#E04D1F] dark:group-hover:text-[#F06437] transition-colors">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                  </div>
+
+                  <h3 className="text-xl font-semibold tracking-[-0.015em] text-stone-950 dark:text-[#F4F1EA] mb-2.5">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed mb-6">
+                    {service.description}
+                  </p>
+
+                  <ul className="space-y-2 mb-7">
+                    {service.features.map((feature, featureIndex) => (
+                      <li
+                        key={featureIndex}
+                        className="flex items-start gap-2.5 text-sm text-stone-700 dark:text-stone-300"
+                      >
+                        <span className="text-[#1B6B3A] dark:text-[#38A866] font-mono-num text-xs mt-1">
+                          —
+                        </span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-4 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between">
+                  <span className="font-mono-num text-xs text-stone-500 dark:text-stone-400">
+                    {service.price}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => openModal(`Inquiry: ${service.title}`)}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-stone-900 dark:text-stone-100 group-hover:text-[#E04D1F] dark:group-hover:text-[#F06437] transition-colors cursor-pointer"
+                  >
+                    Inquire
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            );
+          })}
         </div>
-        {hasMoreServices && (
-          <div className="text-center mb-20">
+
+        {/* Expand / Collapse All Services */}
+        {services.length > 6 && (
+          <div className="mt-8 flex justify-center">
             <Button
               variant="outline"
               size="lg"
-              onClick={moreServices}
-              className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
+              onClick={toggleServices}
+              className="rounded-lg border-stone-300 dark:border-stone-700 px-6"
             >
-              View All Services
+              {isExpanded ? (
+                <>
+                  <Minus className="w-4 h-4 mr-1.5" />
+                  Show Fewer Services
+                </>
+              ) : (
+                <>
+                  <Plus className="w-4 h-4 mr-1.5" />
+                  View All {services.length} Services
+                </>
+              )}
             </Button>
           </div>
         )}
 
-        {/* Process Section */}
+        {/* Proven Process — Editorial Horizontal Timeline */}
         <div
-          className="bg-white dark:bg-slate-900 rounded-3xl p-8 md:p-12 border border-slate-200 dark:border-slate-700"
+          className="mt-20 pt-16 border-t border-stone-200/80 dark:border-stone-800/80"
           data-aos="fade-up"
-          data-aos-duration="800"
         >
-          <h3 className="text-3xl text-center font-bold text-slate-900 dark:text-white mb-10">
-            My Proven Process
-          </h3>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <p className="font-mono-num text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-2">
+                How We Work
+              </p>
+              <h3 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-stone-950 dark:text-[#F4F1EA]">
+                A clear, four-stage workflow.
+              </h3>
+            </div>
+            <p className="text-sm text-stone-600 dark:text-stone-400 max-w-md">
+              Built to keep strategy, creative production, and campaign tracking
+              aligned without unnecessary complexity.
+            </p>
+          </div>
 
-          <div className="grid md:grid-cols-4 gap-8">
-            {[
-              {
-                step: "01",
-                title: "Discovery and Strategy",
-                description:
-                  "You share your goals. We study your business and audience. We define a clear digital plan focused on results.",
-              },
-              {
-                step: "02",
-                title: "Design and Content",
-                description:
-                  "You get clean design and strong content. Everything matches your brand and drives action.",
-              },
-              {
-                step: "03",
-                title: "Development and Execution",
-                description:
-                  "We build and launch. Websites, ads, campaigns, and systems run fast and work smoothly.",
-              },
-              {
-                step: "04",
-                title: "Optimization and Support",
-                description:
-                  "We track performance. We improve results. You get ongoing support and clear growth.",
-              },
-            ].map((process, index) => (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+            {processSteps.map((process) => (
               <div
-                data-aos="zoom-in"
-                data-aos-delay={(index % 3) * 200}
-                key={index}
-                className="text-center"
+                key={process.step}
+                className="pt-5 border-t-2 border-stone-900/15 dark:border-stone-700/80"
               >
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-orange-600 rounded-full text-white font-bold text-lg mb-4">
-                  {process.step}
-                </div>
-                <h4 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">
+                <span className="font-mono-num text-xs font-medium text-[#E04D1F] dark:text-[#F06437] block mb-3">
+                  STEP {process.step}
+                </span>
+                <h4 className="text-lg font-semibold text-stone-950 dark:text-[#F4F1EA] mb-2">
                   {process.title}
                 </h4>
-                <p className="text-slate-600 dark:text-slate-300">
+                <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
                   {process.description}
                 </p>
               </div>

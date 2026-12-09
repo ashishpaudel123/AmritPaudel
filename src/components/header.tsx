@@ -19,6 +19,7 @@ import {
 import { ModeToggle } from "./mode-toggle";
 import { useContactModal } from "../hooks/use-contact-modal";
 import logo from "@/assets/logo.png";
+
 export function Header() {
   const { openModal } = useContactModal();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -27,9 +28,10 @@ export function Header() {
 
   const handleSectionClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    section: string,
+    section: string
   ) => {
     e.preventDefault();
+    setIsMobileMenuOpen(false);
 
     if (location.pathname === "/") {
       const element = document.getElementById(section);
@@ -47,95 +49,112 @@ export function Header() {
     }
   };
 
+  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setIsMobileMenuOpen(false);
+    if (location.pathname === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      navigate("/");
+      window.scrollTo(0, 0);
+    }
+  };
+
   const marketingServices = [
     { name: "Graphics Design", section: "services" },
     { name: "Meta Ads", section: "services" },
     { name: "Social Media Marketing", section: "services" },
-    { name: "SEO", section: "services" },
+    { name: "SEO Optimization", section: "services" },
     { name: "Content Strategy & Writing", section: "services" },
   ];
 
   const consultingServices = [
-    { name: "Premium Digital Growth Package", section: "services" },
-    { name: "Strategic Marketing Consultation", section: "services" },
-    { name: "Advanced Analytics & Reporting", section: "services" },
+    { name: "Digital Growth Package", section: "services" },
+    { name: "Strategic Consultation", section: "services" },
+    { name: "Analytics & Reporting", section: "services" },
   ];
 
+  const navLinkClass =
+    "inline-flex h-9 items-center px-3 py-2 text-sm font-medium text-stone-600 dark:text-stone-300 transition-colors hover:text-stone-950 dark:hover:text-white focus:outline-none";
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-[100] w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
-      <div className="container mx-auto px-4 ">
-        <div className="flex h-16 items-center">
-          {/* Left - Logo */}
-          <div className="flex items-center flex-shrink-0 min-w-0">
-            <a href="/" className="flex items-center space-x-2">
-              <img className="w-40 h-auto" src={logo} alt="Amritya Logo" />
+    <header className="fixed top-0 left-0 right-0 z-[100] w-full border-b border-stone-200/80 dark:border-stone-800/80 bg-[#FAF8F5]/90 dark:bg-[#0F0F0E]/90 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-4">
+          {/* Logo */}
+          <div className="flex items-center flex-shrink-0">
+            <a
+              href="/"
+              onClick={handleHomeClick}
+              className="inline-flex items-center rounded-md dark:bg-[#FAF8F5] dark:px-2.5 dark:py-1 transition-opacity hover:opacity-90"
+            >
+              <img className="w-32 sm:w-36 h-auto" src={logo} alt="Amritya" />
             </a>
           </div>
 
-          {/* Center - Desktop Navigation */}
-          <div className="hidden xl:flex flex-1 justify-center mx-8">
+          {/* Desktop Navigation */}
+          <div className="hidden xl:flex items-center justify-center">
             <NavigationMenu>
-              <NavigationMenuList>
+              <NavigationMenuList className="gap-1">
                 <NavigationMenuItem>
                   <NavigationMenuLink
-                    className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-orange-50 hover:text-orange-700 dark:hover:bg-orange-900/50 dark:hover:text-orange-200 focus:bg-orange-50 focus:text-orange-700 dark:focus:bg-orange-900/50 dark:focus:text-orange-200 focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-orange-100 data-[active]:text-orange-800 dark:data-[active]:bg-orange-900/70 dark:data-[active]:text-orange-100"
+                    className={navLinkClass}
                     href="/"
+                    onClick={handleHomeClick}
                   >
                     Home
                   </NavigationMenuLink>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
                   <NavigationMenuLink
-                    className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-orange-50 hover:text-orange-700 dark:hover:bg-orange-900/50 dark:hover:text-orange-200 focus:bg-orange-50 focus:text-orange-700 dark:focus:bg-orange-900/50 dark:focus:text-orange-200 focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-orange-100 data-[active]:text-orange-800 dark:data-[active]:bg-orange-900/70 dark:data-[active]:text-orange-100"
+                    className={navLinkClass}
                     href="/#about"
                     onClick={(e) => handleSectionClick(e, "about")}
                   >
-                    About Us
+                    About
                   </NavigationMenuLink>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger>Services</NavigationMenuTrigger>
+                  <NavigationMenuTrigger className="bg-transparent hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent text-stone-600 dark:text-stone-300 hover:text-stone-950 dark:hover:text-white px-3 font-medium">
+                    Services
+                  </NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <div className="grid w-[600px] grid-cols-2 gap-3 p-4">
+                    <div className="grid w-[540px] grid-cols-2 gap-6 p-5 bg-white dark:bg-[#171715]">
                       <div>
-                        <h4 className="mb-2 text-sm font-medium text-muted-foreground">
-                          Marketing Services
-                        </h4>
-                        <ul className="space-y-1">
+                        <p className="mb-2.5 px-2 text-xs font-medium uppercase tracking-wider text-stone-400 dark:text-stone-500">
+                          Marketing & Design
+                        </p>
+                        <ul className="space-y-0.5">
                           {marketingServices.map((service) => (
                             <li key={service.name}>
                               <NavigationMenuLink
-                                className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                                className="block select-none rounded-md px-2.5 py-2 text-sm font-medium text-stone-700 dark:text-stone-200 transition-colors hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-[#E04D1F] dark:hover:text-[#F06437]"
                                 href={`/#${service.section}`}
                                 onClick={(e) =>
                                   handleSectionClick(e, service.section)
                                 }
                               >
-                                <div className="text-sm font-medium leading-none">
-                                  {service.name}
-                                </div>
+                                {service.name}
                               </NavigationMenuLink>
                             </li>
                           ))}
                         </ul>
                       </div>
-                      <div>
-                        <h4 className="mb-2 text-sm font-medium text-muted-foreground">
-                          Consulting Services
-                        </h4>
-                        <ul className="space-y-1">
+                      <div className="border-l border-stone-200 dark:border-stone-800 pl-5">
+                        <p className="mb-2.5 px-2 text-xs font-medium uppercase tracking-wider text-stone-400 dark:text-stone-500">
+                          Advisory & Growth
+                        </p>
+                        <ul className="space-y-0.5">
                           {consultingServices.map((service) => (
                             <li key={service.name}>
                               <NavigationMenuLink
-                                className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                                className="block select-none rounded-md px-2.5 py-2 text-sm font-medium text-stone-700 dark:text-stone-200 transition-colors hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-[#E04D1F] dark:hover:text-[#F06437]"
                                 href={`/#${service.section}`}
                                 onClick={(e) =>
                                   handleSectionClick(e, service.section)
                                 }
                               >
-                                <div className="text-sm font-medium leading-none">
-                                  {service.name}
-                                </div>
+                                {service.name}
                               </NavigationMenuLink>
                             </li>
                           ))}
@@ -146,16 +165,16 @@ export function Header() {
                 </NavigationMenuItem>
                 <NavigationMenuItem>
                   <NavigationMenuLink
-                    className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-orange-50 hover:text-orange-700 dark:hover:bg-orange-900/50 dark:hover:text-orange-200 focus:bg-orange-50 focus:text-orange-700 dark:focus:bg-orange-900/50 dark:focus:text-orange-200 focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-orange-100 data-[active]:text-orange-800 dark:data-[active]:bg-orange-900/70 dark:data-[active]:text-orange-100"
+                    className={navLinkClass}
                     href="/#portfolio"
                     onClick={(e) => handleSectionClick(e, "portfolio")}
                   >
-                    Portfolio
+                    Work
                   </NavigationMenuLink>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
                   <NavigationMenuLink
-                    className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-orange-50 hover:text-orange-700 dark:hover:bg-orange-900/50 dark:hover:text-orange-200 focus:bg-orange-50 focus:text-orange-700 dark:focus:bg-orange-900/50 dark:focus:text-orange-200 focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-orange-100 data-[active]:text-orange-800 dark:data-[active]:bg-orange-900/70 dark:data-[active]:text-orange-100"
+                    className={navLinkClass}
                     href="/#testimonials"
                     onClick={(e) => handleSectionClick(e, "testimonials")}
                   >
@@ -164,16 +183,16 @@ export function Header() {
                 </NavigationMenuItem>
                 <NavigationMenuItem>
                   <NavigationMenuLink
-                    className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-orange-50 hover:text-orange-700 dark:hover:bg-orange-900/50 dark:hover:text-orange-200 focus:bg-orange-50 focus:text-orange-700 dark:focus:bg-orange-900/50 dark:focus:text-orange-200 focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-orange-100 data-[active]:text-orange-800 dark:data-[active]:bg-orange-900/70 dark:data-[active]:text-orange-100"
+                    className={navLinkClass}
                     href="/#blog"
                     onClick={(e) => handleSectionClick(e, "blog")}
                   >
-                    Blog
+                    Journal
                   </NavigationMenuLink>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
                   <NavigationMenuLink
-                    className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-orange-50 hover:text-orange-700 dark:hover:bg-orange-900/50 dark:hover:text-orange-200 focus:bg-orange-50 focus:text-orange-700 dark:focus:bg-orange-900/50 dark:focus:text-orange-200 focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-orange-100 data-[active]:text-orange-800 dark:data-[active]:bg-orange-900/70 dark:data-[active]:text-orange-100"
+                    className={navLinkClass}
                     href="/#contact"
                     onClick={(e) => handleSectionClick(e, "contact")}
                   >
@@ -184,38 +203,38 @@ export function Header() {
             </NavigationMenu>
           </div>
 
-          {/* Right - CTA Button + Theme Toggle */}
-          <div className="flex items-center flex-shrink-0 space-x-3 ml-auto">
+          {/* Right Actions */}
+          <div className="flex items-center flex-shrink-0 gap-2.5">
             <ModeToggle />
             <Button
               onClick={() => openModal("Get Free Consultation")}
-              className="hidden xl:inline-flex bg-green-700 hover:bg-green-800 whitespace-nowrap cursor-pointer"
+              className="hidden xl:inline-flex bg-[#1B6B3A] hover:bg-[#15552E] dark:bg-[#238249] dark:hover:bg-[#1B6B3A] text-white h-9 px-4 text-sm font-medium rounded-lg"
             >
               Get Free Consultation
             </Button>
 
-            {/* Mobile Call Button */}
             <Button
               variant="ghost"
               size="icon"
-              className="xl:hidden"
+              className="xl:hidden h-9 w-9 border border-stone-200/80 dark:border-stone-800"
               onClick={() => window.open("tel:+9779865846429", "_self")}
-              title="Call now"
+              title="Call +977 9865846429"
+              aria-label="Call now"
             >
-              <Phone className="h-5 w-5" />
+              <Phone className="h-4 w-4" />
             </Button>
 
-            {/* Mobile Menu Button */}
             <Button
               variant="ghost"
               size="icon"
-              className="xl:hidden"
+              className="xl:hidden h-9 w-9 border border-stone-200/80 dark:border-stone-800"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             >
               {isMobileMenuOpen ? (
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               ) : (
-                <Menu className="h-5 w-5" />
+                <Menu className="h-4 w-4" />
               )}
             </Button>
           </div>
@@ -224,32 +243,35 @@ export function Header() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="xl:hidden border-t bg-background/95 backdrop-blur">
-          <div className="container mx-auto px-4 py-4 space-y-3">
+        <div className="xl:hidden border-t border-stone-200 dark:border-stone-800 bg-[#FAF8F5] dark:bg-[#0F0F0E]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-1">
             <a
               href="/"
-              className="block px-3 py-2 text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground rounded-md transition-colors"
+              onClick={handleHomeClick}
+              className="block px-3 py-2.5 text-sm font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800/70 rounded-lg transition-colors"
             >
               Home
             </a>
             <a
               href="/#about"
               onClick={(e) => handleSectionClick(e, "about")}
-              className="block px-3 py-2 text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground rounded-md transition-colors"
+              className="block px-3 py-2.5 text-sm font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800/70 rounded-lg transition-colors"
             >
-              About Us
+              About
             </a>
 
-            {/* Mobile Services Dropdown */}
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex w-full items-center justify-between px-3 py-2 text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground rounded-md transition-colors">
+              <DropdownMenuTrigger className="flex w-full items-center justify-between px-3 py-2.5 text-sm font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800/70 rounded-lg transition-colors">
                 Services
-                <ChevronDown className="h-4 w-4" />
+                <ChevronDown className="h-4 w-4 text-stone-500" />
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-56">
-                <div className="px-2 py-1">
-                  <p className="text-xs font-medium text-muted-foreground mb-2">
-                    Marketing Services
+              <DropdownMenuContent
+                align="start"
+                className="w-60 bg-white dark:bg-[#171715] border-stone-200 dark:border-stone-800"
+              >
+                <div className="px-2 py-1.5">
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-stone-400 mb-1 px-2">
+                    Marketing & Design
                   </p>
                   {marketingServices.map((service) => (
                     <DropdownMenuItem key={service.name} asChild>
@@ -263,9 +285,9 @@ export function Header() {
                     </DropdownMenuItem>
                   ))}
                 </div>
-                <div className="px-2 py-1 border-t">
-                  <p className="text-xs font-medium text-muted-foreground mb-2">
-                    Consulting Services
+                <div className="px-2 py-1.5 border-t border-stone-200 dark:border-stone-800">
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-stone-400 mb-1 px-2">
+                    Advisory & Growth
                   </p>
                   {consultingServices.map((service) => (
                     <DropdownMenuItem key={service.name} asChild>
@@ -285,37 +307,39 @@ export function Header() {
             <a
               href="/#portfolio"
               onClick={(e) => handleSectionClick(e, "portfolio")}
-              className="block px-3 py-2 text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground rounded-md transition-colors"
+              className="block px-3 py-2.5 text-sm font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800/70 rounded-lg transition-colors"
             >
-              Portfolio
+              Work
             </a>
             <a
               href="/#testimonials"
               onClick={(e) => handleSectionClick(e, "testimonials")}
-              className="block px-3 py-2 text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground rounded-md transition-colors"
+              className="block px-3 py-2.5 text-sm font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800/70 rounded-lg transition-colors"
             >
               Testimonials
             </a>
             <a
               href="/#blog"
               onClick={(e) => handleSectionClick(e, "blog")}
-              className="block px-3 py-2 text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground rounded-md transition-colors"
+              className="block px-3 py-2.5 text-sm font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800/70 rounded-lg transition-colors"
             >
-              Blog
+              Journal
             </a>
             <a
               href="/#contact"
               onClick={(e) => handleSectionClick(e, "contact")}
-              className="block px-3 py-2 text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground rounded-md transition-colors"
+              className="block px-3 py-2.5 text-sm font-medium text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800/70 rounded-lg transition-colors"
             >
               Contact
             </a>
 
-            {/* Mobile CTA Button */}
-            <div className="pt-4 border-t">
+            <div className="pt-3 mt-2 border-t border-stone-200 dark:border-stone-800">
               <Button
-                onClick={() => openModal("Get Free Consultation")}
-                className="w-full bg-green-700 hover:bg-green-800 cursor-pointer"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  openModal("Get Free Consultation");
+                }}
+                className="w-full bg-[#1B6B3A] hover:bg-[#15552E] text-white"
               >
                 Get Free Consultation
               </Button>

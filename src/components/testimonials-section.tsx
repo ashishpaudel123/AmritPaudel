@@ -1,54 +1,18 @@
-import { useState, useEffect, useRef } from "react";
-import { Button } from "./ui/button";
-import { Badge } from "./ui/badge";
-import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { testimonials } from "@/lib/utils";
 
 export function TestimonialsSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [scrollPosition, setScrollPosition] = useState(0);
 
-  // Auto-advance carousel
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
-
-    return () => clearInterval(timer);
-  }, [testimonials.length]);
-
-  // Auto-scroll horizontal testimonials
   useEffect(() => {
     if (isPaused) return;
-
-    const scrollInterval = setInterval(() => {
-      setScrollPosition((prev) => prev + 1);
-    }, 30);
-
-    return () => clearInterval(scrollInterval);
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % testimonials.length);
+    }, 7000);
+    return () => clearInterval(timer);
   }, [isPaused]);
-
-  // Apply scroll position
-  useEffect(() => {
-    if (scrollRef.current) {
-      const maxScroll = scrollRef.current.scrollWidth / 2;
-      if (scrollPosition >= maxScroll) {
-        setScrollPosition(0);
-      }
-      scrollRef.current.style.transform = `translateX(-${scrollPosition}px)`;
-    }
-  }, [scrollPosition]);
-
-  // Scroll left/right handlers
-  const scrollLeft = () => {
-    setScrollPosition((prev) => Math.max(0, prev - 300));
-  };
-
-  const scrollRight = () => {
-    setScrollPosition((prev) => prev + 300);
-  };
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % testimonials.length);
@@ -56,213 +20,146 @@ export function TestimonialsSection() {
 
   const prevSlide = () => {
     setCurrentSlide(
-      (prev) => (prev - 1 + testimonials.length) % testimonials.length,
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length
     );
   };
 
-  const goToSlide = (index: number) => {
-    setCurrentSlide(index);
-  };
+  const active = testimonials[currentSlide];
 
   return (
     <section
       id="testimonials"
-      className="py-20 bg-slate-50 dark:bg-slate-800 relative overflow-hidden"
+      className="py-20 md:py-28 bg-[#FAF8F5] dark:bg-[#0F0F0E]"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-gradient-to-r from-amber-400/10 to-orange-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/3 w-96 h-96 bg-gradient-to-r from-orange-300/10 to-orange-500/10 rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="container mx-auto px-4 relative">
-        {/* Section Header */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
         <div
-          className="text-center mb-16"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
           data-aos="fade-up"
-          data-aos-duration="800"
         >
-          <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200 mb-4">
-            Client Success Stories
-          </Badge>
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6">
-            What My Clients Say About
-            <span className="bg-orange-600 bg-clip-text text-transparent">
-              {" "}
-              Working Together
+          <div className="space-y-3 max-w-2xl">
+            <p className="font-mono-num text-xs uppercase tracking-widest text-[#E04D1F] dark:text-[#F06437]">
+              04 / Client Feedback
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.025em] leading-[1.12] text-stone-950 dark:text-[#F4F1EA]">
+              What clients say about{" "}
+              <span className="font-serif-display italic font-normal text-[#E04D1F] dark:text-[#F06437]">
+                working together.
+              </span>
+            </h2>
+          </div>
+
+          {/* Controls */}
+          <div className="flex items-center gap-2">
+            <span className="font-mono-num text-xs text-stone-500 dark:text-stone-400 mr-2">
+              {String(currentSlide + 1).padStart(2, "0")} /{" "}
+              {String(testimonials.length).padStart(2, "0")}
             </span>
-          </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
-            Don't just take my word for it. Here's what real clients say about
-            the results and experience of working with me on their digital
-            marketing transformation.
-          </p>
-        </div>
-
-        {/* Main Testimonial Carousel */}
-        <div
-          className="relative max-w-6xl mx-auto mb-16"
-          data-aos="fade-up"
-          data-aos-duration="800"
-          data-aos-delay="200"
-        >
-          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
-            <div className="relative">
-              {/* Main Testimonial */}
-              <div className="p-8 md:p-12">
-                <div className="grid lg:grid-cols-3 gap-8 items-center">
-                  {/* Left - Client Info */}
-                  <div className="space-y-6">
-                    {/* Avatar and Basic Info */}
-                    <div className="flex items-center space-x-4">
-                      <div className="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
-                        {testimonials[currentSlide].avatar}
-                      </div>
-                      <div>
-                        <h4 className="text-xl font-bold text-slate-900 dark:text-white">
-                          {testimonials[currentSlide].name}
-                        </h4>
-                        <p className="text-slate-600 dark:text-slate-300">
-                          {testimonials[currentSlide].position}
-                        </p>
-                        <p className="text-orange-600 font-medium">
-                          {testimonials[currentSlide].company}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Rating */}
-                    <div className="flex items-center space-x-1 ps-19">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className="w-5 h-5 fill-yellow-400 text-yellow-400"
-                        />
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Center - Quote */}
-                  <div className="lg:col-span-2 space-y-6">
-                    <Quote className="w-12 h-12 text-orange-600 opacity-50" />
-                    <blockquote className="text-xl md:text-3xl font-medium text-slate-900 dark:text-white leading-relaxed">
-                      "{testimonials[currentSlide].text}"
-                    </blockquote>
-                  </div>
-                </div>
-              </div>
-
-              {/* Navigation Arrows */}
-              <div className="absolute top-1/2 left-4 transform -translate-y-1/2">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={prevSlide}
-                  className="rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </Button>
-              </div>
-              <div className="absolute top-1/2 right-4 transform -translate-y-1/2">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={nextSlide}
-                  className="rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          {/* Slide Indicators */}
-          <div className="flex justify-center mt-6 space-x-2">
-            {testimonials.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToSlide(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-300 cursor-pointer ${
-                  currentSlide === index
-                    ? "bg-orange-600"
-                    : "bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-500"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Testimonial Grid - Infinite Horizontal Scroll */}
-        <div className="relative">
-          {/* Left Arrow */}
-          <button
-            onClick={scrollLeft}
-            className="absolute left-0 sm:-left-2 md:-left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 bg-white dark:bg-slate-800 rounded-full shadow-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-700 hover:scale-110 transition-all duration-300 cursor-pointer"
-          >
-            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-slate-600 dark:text-slate-300" />
-          </button>
-
-          {/* Right Arrow */}
-          <button
-            onClick={scrollRight}
-            className="absolute right-0 sm:-right-2 md:-right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 bg-white dark:bg-slate-800 rounded-full shadow-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-700 hover:scale-110 transition-all duration-300 cursor-pointer"
-          >
-            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-slate-600 dark:text-slate-300" />
-          </button>
-
-          {/* Scrolling Container */}
-          <div
-            className="overflow-hidden mx-8 sm:mx-10 md:mx-12"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            onTouchStart={() => setIsPaused(true)}
-            onTouchEnd={() => setIsPaused(false)}
-          >
-            <div
-              ref={scrollRef}
-              className="flex gap-4 sm:gap-6 transition-transform duration-100 ease-linear"
-              style={{ width: "max-content" }}
+            <button
+              type="button"
+              onClick={prevSlide}
+              aria-label="Previous testimonial"
+              className="w-10 h-10 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#171715] flex items-center justify-center text-stone-700 dark:text-stone-300 hover:border-stone-500 dark:hover:border-stone-500 transition-colors cursor-pointer"
             >
-              {/* Duplicate testimonials for infinite scroll effect */}
-              {[...testimonials, ...testimonials].map((testimonial, index) => (
-                <div
-                  key={`${testimonial.id}-${index}`}
-                  className="w-[280px] sm:w-[320px] md:w-[380px] flex-shrink-0 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 md:p-6 shadow-lg border border-slate-200 dark:border-slate-700 hover:shadow-xl hover:scale-[1.02] transition-all duration-300 cursor-pointer"
-                  onClick={() => goToSlide(testimonial.id - 1)}
-                >
-                  {/* Header */}
-                  <div className="flex items-center justify-between mb-3 sm:mb-4">
-                    <div className="flex items-center space-x-2 sm:space-x-3">
-                      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-orange-600 rounded-full flex items-center justify-center text-white font-bold text-sm sm:text-base">
-                        {testimonial.avatar}
-                      </div>
-                      <div>
-                        <h5 className="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">
-                          {testimonial.name}
-                        </h5>
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                          {testimonial.company}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className="w-3 h-3 sm:w-4 sm:h-4 fill-yellow-400 text-yellow-400"
-                        />
-                      ))}
-                    </div>
-                  </div>
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next testimonial"
+              className="w-10 h-10 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#171715] flex items-center justify-center text-stone-700 dark:text-stone-300 hover:border-stone-500 dark:hover:border-stone-500 transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
 
-                  {/* Quote */}
-                  <p className="text-slate-700 dark:text-slate-300 text-xs sm:text-sm line-clamp-4 mb-3 sm:mb-4">
-                    "{testimonial.text}"
+        {/* Editorial Featured Quote */}
+        <div
+          className="rounded-2xl bg-white dark:bg-[#141412] border border-stone-200/90 dark:border-stone-800 p-8 sm:p-12 lg:p-14 mb-6"
+          data-aos="fade-up"
+          data-aos-delay="80"
+        >
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-4 space-y-5 lg:border-r lg:border-stone-200/80 lg:dark:border-stone-800 lg:pr-8">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-[#E04D1F]/10 dark:bg-[#F06437]/15 border border-[#E04D1F]/25 text-[#E04D1F] dark:text-[#F06437] flex items-center justify-center font-semibold text-sm flex-shrink-0">
+                  {active.avatar}
+                </div>
+                <div>
+                  <h3 className="text-base font-semibold text-stone-950 dark:text-[#F4F1EA]">
+                    {active.name}
+                  </h3>
+                  <p className="text-sm text-stone-600 dark:text-stone-400">
+                    {active.position}
+                  </p>
+                  <p className="text-xs font-medium text-[#1B6B3A] dark:text-[#38A866] mt-0.5">
+                    {active.company}
                   </p>
                 </div>
-              ))}
+              </div>
+
+              <div className="flex items-center justify-between pt-4 border-t border-stone-100 dark:border-stone-800/80">
+                <div
+                  className="flex items-center gap-1"
+                  aria-label={`Rated ${active.rating} out of 5 stars`}
+                >
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`w-4 h-4 ${
+                        i < active.rating
+                          ? "fill-amber-400 text-amber-400"
+                          : "text-stone-300 dark:text-stone-700"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="text-xs text-stone-500 dark:text-stone-400">
+                  {active.industry}
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8">
+              <blockquote className="font-serif-display text-2xl sm:text-3xl lg:text-[2.15rem] leading-[1.35] text-stone-900 dark:text-[#F4F1EA]">
+                “{active.text}”
+              </blockquote>
             </div>
           </div>
+        </div>
+
+        {/* Client Selector Strip */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {testimonials.map((item, index) => {
+            const isActive = index === currentSlide;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setCurrentSlide(index)}
+                className={`text-left rounded-xl p-4 border transition-colors cursor-pointer ${
+                  isActive
+                    ? "bg-white dark:bg-[#191917] border-[#E04D1F] dark:border-[#F06437]"
+                    : "bg-white/60 dark:bg-[#141412]/70 border-stone-200/80 dark:border-stone-800/80 hover:border-stone-300 dark:hover:border-stone-700"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="text-sm font-semibold text-stone-900 dark:text-stone-100 truncate">
+                    {item.name}
+                  </span>
+                  <span className="font-mono-num text-[11px] text-stone-400">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <p className="text-xs text-stone-500 dark:text-stone-400 truncate">
+                  {item.position} · {item.company}
+                </p>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

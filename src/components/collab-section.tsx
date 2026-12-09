@@ -1,89 +1,75 @@
-import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 
 export function CollabSection() {
   const companies = [
     {
       name: "VizaNation",
+      role: "Social Media & Ads",
       logo: "collab/vnation.png",
       url: "https://www.facebook.com/profile.php?id=61571326718352",
     },
     {
       name: "getjobnepal.com",
+      role: "Recruitment Creatives",
       logo: "collab/getjob.png",
       url: "https://www.facebook.com/getjobnep",
     },
     {
-      name: "Vizanation Dhangadhi Branch",
+      name: "VizaNation Dhangadhi",
+      role: "Consultancy Campaigns",
       logo: "collab/vnation-dhangadhi.png",
       url: "https://www.facebook.com/profile.php?id=61574117789962",
     },
   ];
 
-  const [currentPage, setCurrentPage] = useState(0);
-  const logosPerPage = 3;
-  const totalPages = Math.ceil(companies.length / logosPerPage);
-
-  const visibleCompanies = companies.slice(
-    currentPage * logosPerPage,
-    (currentPage + 1) * logosPerPage
-  );
-
   return (
-    <section className="py-12 sm:py-16 md:py-20 bg-white dark:bg-neutral-900 text-center px-4">
-      <div className="mb-1" data-aos="fade-up" data-aos-duration="800">
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">
-          COLLABORATED WITH
-        </h2>
-        <div className="flex justify-center mt-3">
-          <div className="w-48 sm:w-64 md:w-80 h-1 bg-gradient-to-r from-orange-400 to-green-600"></div>
+    <section className="py-14 md:py-16 bg-[#F4EFE8] dark:bg-[#171715] border-y border-stone-200/80 dark:border-stone-800/80">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          className="flex flex-col lg:flex-row lg:items-center justify-between gap-8"
+          data-aos="fade-up"
+        >
+          <div className="lg:max-w-xs space-y-1.5">
+            <p className="font-mono-num text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400">
+              Collaborations
+            </p>
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-stone-950 dark:text-[#F4F1EA]">
+              Brands & teams I’ve worked with
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 flex-1 lg:max-w-3xl">
+            {companies.map((company) => (
+              <a
+                key={company.name}
+                href={company.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-3.5 rounded-xl bg-white dark:bg-[#1E1E1B] border border-stone-200/90 dark:border-stone-800 px-4 py-3.5 transition-colors hover:border-stone-400 dark:hover:border-stone-600"
+              >
+                <div className="w-12 h-12 rounded-lg bg-[#FAF8F5] border border-stone-200/80 flex-shrink-0 flex items-center justify-center p-1.5 overflow-hidden">
+                  <img
+                    src={company.logo}
+                    alt={company.name}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1">
+                    <p className="text-sm font-semibold text-stone-900 dark:text-stone-100 truncate">
+                      {company.name}
+                    </p>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-[#E04D1F] dark:group-hover:text-[#F06437] flex-shrink-0 transition-colors" />
+                  </div>
+                  <p className="text-xs text-stone-500 dark:text-stone-400 truncate">
+                    {company.role}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
-
-      <div className="relative overflow-hidden p-4 sm:p-6 md:p-8">
-        <div className="flex flex-wrap justify-center items-start gap-6 sm:gap-8 md:gap-12 transition-opacity duration-500">
-          {visibleCompanies.map((company, index) => (
-            <a
-              key={currentPage * logosPerPage + index}
-              href={company.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group transition-all duration-300 hover:scale-105 sm:hover:scale-110 flex flex-col items-center"
-              data-aos="zoom-in"
-              data-aos-duration="800"
-              data-aos-delay={index * 150}
-            >
-              <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-36 md:h-36 lg:w-40 lg:h-40 rounded-full overflow-hidden dark:bg-neutral-800 shadow-lg flex items-center justify-center dark:border-neutral-700 transition-all duration-500 ease-out group-hover:scale-110 group-hover:shadow-xl">
-                <img
-                  src={company.logo}
-                  alt={company.name}
-                  className="w-full h-full object-cover transition-all duration-500 ease-out group-hover:scale-110 group-hover:opacity-90"
-                />
-              </div>
-              <p className="text-sm sm:text-base md:text-lg max-w-[120px] sm:max-w-[150px] md:max-w-[180px] text-wrap capitalize pt-2 font-semibold text-gray-700 dark:text-gray-300 text-center">
-                {company.name}
-              </p>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {/* Dots Navigation */}
-      {totalPages > 1 && (
-        <div className="flex justify-center gap-2">
-          {Array.from({ length: totalPages }).map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentPage(index)}
-              className={`transition-all duration-300 ${
-                index === currentPage
-                  ? "bg-gray-800 dark:bg-white w-8 h-2"
-                  : "bg-gray-300 dark:bg-gray-600 w-2 h-2"
-              } rounded-full`}
-              aria-label={`Go to page ${index + 1}`}
-            />
-          ))}
-        </div>
-      )}
     </section>
   );
 }

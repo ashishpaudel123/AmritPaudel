@@ -1,111 +1,131 @@
 import { Button } from "./ui/button";
-import { Badge } from "./ui/badge";
-import { CheckCircle, BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
+import { useContactModal } from "../hooks/use-contact-modal";
 
 export function AboutSection() {
+  const { openModal } = useContactModal();
+
   const certifications = [
     "Digital Marketing Institute Certified",
     "Graphics Design Institute Certified",
   ];
 
+  const principles = [
+    {
+      index: "01",
+      title: "Consultation & Planning",
+      description:
+        "Every engagement begins with a focused conversation around your business goals, audience behavior, and competitive space.",
+    },
+    {
+      index: "02",
+      title: "Data-Driven Outcomes",
+      description:
+        "Campaign budgets, creative direction, and channel priorities are tailored directly to your requirements and measurable targets.",
+    },
+    {
+      index: "03",
+      title: "End-to-End Execution",
+      description:
+        "From visual design and ad setup to ongoing optimization and reporting, I manage the practical details consistently.",
+    },
+  ];
+
   return (
     <section
       id="about"
-      className="py-20 bg-white dark:bg-slate-900 relative overflow-hidden"
+      className="py-20 md:py-28 bg-white dark:bg-[#141412] border-t border-stone-200/80 dark:border-stone-800/80"
     >
-      {/* Background Elements */}
-      <div className="absolute inset-0 bg-grid-slate-100 dark:bg-grid-slate-800 [mask-image:radial-gradient(ellipse_at_center,white,transparent)]"></div>
-      <div className="container mx-auto px-4 relative">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left Side - Image */}
-          <div
-            className="relative"
-            data-aos="fade-right"
-            data-aos-duration="1000"
-          >
-            <img src="hero.png" alt="Amritya" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Portrait Frame */}
+          <div className="lg:col-span-5" data-aos="fade-up">
+            <div className="relative rounded-2xl bg-[#F4EFE8] dark:bg-[#1C1C19] border border-stone-200/80 dark:border-stone-800 overflow-hidden pt-8 px-6 sm:px-8">
+              <img
+                src="hero.png"
+                alt="Amrit Paudel — Digital Marketing Consultant"
+                className="w-full max-w-sm mx-auto h-auto object-contain block"
+              />
+              <div className="border-t border-stone-200/80 dark:border-stone-800 py-4 mt-2 flex items-center justify-between text-xs text-stone-600 dark:text-stone-400">
+                <span className="font-medium text-stone-900 dark:text-stone-100">
+                  Amrit Paudel (Amritya)
+                </span>
+                <span className="font-mono-num">Kathmandu, Nepal</span>
+              </div>
+            </div>
           </div>
 
-          {/* Right Side - Content */}
-          <div
-            className="space-y-8"
-            data-aos="fade-left"
-            data-aos-duration="1000"
-            data-aos-delay="200"
-          >
-            {/* Section Header */}
-            <div className="text-center mb-16">
-              <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200 mb-4">
-                About Me
-              </Badge>
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6">
-                Your Partner in
-                <span className="bg-orange-600 bg-clip-text text-transparent ps-2.5">
-                  Digital Growth
-                </span>
+          {/* Editorial Narrative */}
+          <div className="lg:col-span-7 space-y-8" data-aos="fade-up" data-aos-delay="100">
+            <div className="space-y-4">
+              <p className="font-mono-num text-xs uppercase tracking-widest text-[#E04D1F] dark:text-[#F06437]">
+                01 / About Me
+              </p>
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.025em] leading-[1.12] text-stone-950 dark:text-[#F4F1EA]">
+                Your partner in{" "}
+                <span className="font-serif-display italic font-normal text-[#E04D1F] dark:text-[#F06437]">
+                  purposeful
+                </span>{" "}
+                digital growth.
               </h2>
-              <p className="text-xl text-justify text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
-                With over 2 years of experience as a digital marketing
-                consultant and social media designer, I have helped multiple
-                businesses transform their online presence, strengthen their
-                brand identity, and achieve remarkable growth.
+              <p className="text-base sm:text-lg text-stone-600 dark:text-stone-300 leading-relaxed max-w-2xl">
+                Working across digital marketing and social media design, I have
+                partnered with travel, education, and recruitment businesses to
+                strengthen their brand identity, maintain consistent online
+                presence, and generate qualified leads.
               </p>
             </div>
 
-            {/* Key Points */}
-            <div className="space-y-3">
-              <div className="flex items-start space-x-3">
-                <CheckCircle className="w-6 h-6 text-orange-500 mt-1 flex-shrink-0" />
-                <p className="text-slate-700 text-justify dark:text-slate-300">
-                  <span className="font-semibold">Consultation & Plannig:</span>
-                  We begin with one-on-one conversation to your specific
-                  business goals and target audience.
-                </p>
-              </div>
-              <div className="flex items-start space-x-3">
-                <CheckCircle className="w-6 h-6 text-orange-500 mt-1 flex-shrink-0" />
-                <p className="text-slate-700 text-justify dark:text-slate-300">
-                  <span className="font-semibold">Data-Driven Outcomes: </span>
-                  Every plans are based on client requirements and business
-                  goals.
-                </p>
-              </div>
-              <div className="flex items-start space-x-3">
-                <CheckCircle className="w-6 h-6 text-orange-500 mt-1 flex-shrink-0" />
-                <p className="text-slate-700 dark:text-slate-300">
-                  <span className="font-semibold">Service Support: </span>
-                  From planning to execution, I handle every aspect of clients
-                  need.
-                </p>
-              </div>
+            {/* Principles List */}
+            <div className="divide-y divide-stone-200/80 dark:divide-stone-800 border-y border-stone-200/80 dark:border-stone-800">
+              {principles.map((item) => (
+                <div
+                  key={item.index}
+                  className="py-4 sm:py-5 flex items-start gap-4 sm:gap-6"
+                >
+                  <span className="font-mono-num text-xs font-medium text-[#E04D1F] dark:text-[#F06437] pt-1 flex-shrink-0">
+                    {item.index}
+                  </span>
+                  <div>
+                    <h3 className="text-base font-semibold text-stone-900 dark:text-stone-100 mb-1">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
 
-            {/* Certifications */}
-            <div>
-              <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-4 flex items-center">
-                <BookOpen className="w-6 h-6 mr-2 text-orange-600" />
-                Certifications & Expertise
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {certifications.map((cert, index) => (
-                  <Badge
-                    key={index}
-                    variant="outline"
-                    className="text-sm hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors"
-                  >
-                    {cert}
-                  </Badge>
-                ))}
+            {/* Certifications & CTA */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-1">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                  <BookOpen className="w-3.5 h-3.5 text-[#E04D1F] dark:text-[#F06437]" />
+                  <span>Certifications</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {certifications.map((cert, index) => (
+                    <span
+                      key={index}
+                      className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-stone-100 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 border border-stone-200/80 dark:border-stone-700/80"
+                    >
+                      {cert}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
 
-            {/* CTA Button */}
-            <Button
-              size="lg"
-              className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 transition-transform duration-300 ease-out hover:-translate-y-2 hover:scale-105"
-            >
-              Download My Resume
-            </Button>
+              <Button
+                size="lg"
+                onClick={() => openModal("Request Resume & Portfolio")}
+                className="bg-stone-900 hover:bg-stone-800 dark:bg-[#F4F1EA] dark:hover:bg-stone-200 dark:text-stone-950 text-white rounded-lg px-6 flex-shrink-0"
+              >
+                Request Resume
+                <ArrowRight className="w-4 h-4 ml-1" />
+              </Button>
+            </div>
           </div>
         </div>
       </div>

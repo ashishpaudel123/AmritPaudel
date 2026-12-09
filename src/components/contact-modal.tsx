@@ -1,15 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
-import { Badge } from "./ui/badge";
-import {
-  X,
-  Mail,
-  Phone,
-  User,
-  MessageSquare,
-  Send,
-  CheckCircle,
-} from "lucide-react";
+import { X, Send, CheckCircle } from "lucide-react";
 import { services } from "@/lib/utils";
 
 interface ContactModalProps {
@@ -33,10 +24,19 @@ export function ContactModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   const handleInputChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >,
+    >
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -45,14 +45,10 @@ export function ContactModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-
+    await new Promise((resolve) => setTimeout(resolve, 1200));
     setIsSubmitting(false);
     setIsSubmitted(true);
 
-    // Reset form after 3 seconds and close modal
     setTimeout(() => {
       setIsSubmitted(false);
       setFormData({
@@ -63,53 +59,55 @@ export function ContactModal({
         message: "",
       });
       onClose();
-    }, 3000);
+    }, 2800);
   };
 
   if (!isOpen) return null;
 
+  const inputClass =
+    "w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 dark:border-stone-700 bg-[#FAF8F5] dark:bg-[#1C1C19] text-stone-900 dark:text-stone-100 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#E04D1F]/35 focus:border-[#E04D1F] transition-colors";
+
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
-      {/* Backdrop */}
+    <div
+      className="fixed inset-0 z-[200] flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+    >
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-stone-950/60 backdrop-blur-xs"
         onClick={onClose}
       />
 
-      {/* Modal */}
-      <div className="relative bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <div className="relative bg-white dark:bg-[#141412] rounded-2xl shadow-2xl border border-stone-200 dark:border-stone-800 w-full max-w-xl max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="sticky top-0 bg-orange-600 text-white p-6 rounded-t-3xl">
-          <div className="flex items-center justify-between">
-            <div>
-              <Badge className="bg-white/20 text-white border-white/30 mb-2">
-                Free Consultation
-              </Badge>
-              <h2 className="text-2xl md:text-3xl font-bold">{title}</h2>
-              <p className="text-orange-100 mt-1">
-                Let's discuss how I can help grow your business
-              </p>
-            </div>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={onClose}
-              className="text-white hover:bg-white/20 rounded-full"
-            >
-              <X className="w-5 h-5" />
-            </Button>
+        <div className="sticky top-0 bg-white dark:bg-[#141412] border-b border-stone-200 dark:border-stone-800 px-6 py-5 flex items-start justify-between gap-4 z-10">
+          <div>
+            <p className="font-mono-num text-[11px] uppercase tracking-widest text-[#E04D1F] dark:text-[#F06437] mb-1">
+              Free Consultation
+            </p>
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-stone-950 dark:text-[#F4F1EA]">
+              {title}
+            </h2>
           </div>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="text-stone-500 hover:text-stone-900 dark:hover:text-white"
+          >
+            <X className="w-4 h-4" />
+          </Button>
         </div>
 
-        {/* Content */}
+        {/* Body */}
         <div className="p-6">
           {!isSubmitted ? (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Personal Information */}
-              <div className="grid md:grid-cols-2 gap-4">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                    <User className="w-4 h-4 inline mr-2" />
+                  <label className="block text-xs font-medium uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-1.5">
                     Full Name *
                   </label>
                   <input
@@ -118,13 +116,12 @@ export function ContactModal({
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors"
+                    className={inputClass}
                     placeholder="Your full name"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                    <Mail className="w-4 h-4 inline mr-2" />
+                  <label className="block text-xs font-medium uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-1.5">
                     Email Address *
                   </label>
                   <input
@@ -133,16 +130,15 @@ export function ContactModal({
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors"
-                    placeholder="your@email.com"
+                    className={inputClass}
+                    placeholder="you@company.com"
                   />
                 </div>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                    <Phone className="w-4 h-4 inline mr-2" />
+                  <label className="block text-xs font-medium uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-1.5">
                     Phone Number
                   </label>
                   <input
@@ -150,20 +146,19 @@ export function ContactModal({
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors"
+                    className={inputClass}
                     placeholder="+977 98XXXXXXXX"
                   />
                 </div>
-                {/* Service Interest */}
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                  <label className="block text-xs font-medium uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-1.5">
                     Service Interest
                   </label>
                   <select
                     name="service"
                     value={formData.service}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors"
+                    className={inputClass}
                   >
                     <option value="">Select a service (optional)</option>
                     {services.map((service) => (
@@ -175,11 +170,9 @@ export function ContactModal({
                 </div>
               </div>
 
-              {/* Message */}
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                  <MessageSquare className="w-4 h-4 inline mr-2" />
-                  Message
+                <label className="block text-xs font-medium uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-1.5">
+                  Message *
                 </label>
                 <textarea
                   name="message"
@@ -187,73 +180,53 @@ export function ContactModal({
                   onChange={handleInputChange}
                   required
                   rows={4}
-                  className="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors resize-none"
-                  placeholder="Describe your current marketing challenges, goals, and what you'd like to achieve..."
+                  className={`${inputClass} resize-none`}
+                  placeholder="Describe your marketing goals, current challenges, and timeline..."
                 />
               </div>
 
-              {/* What to Expect */}
-              <div className="bg-orange-50 dark:bg-orange-900/20 rounded-xl p-4 border border-orange-200 dark:border-orange-800">
-                <h4 className="font-semibold text-orange-800 dark:text-orange-200 mb-2">
+              <div className="rounded-xl bg-[#FAF8F5] dark:bg-[#191917] border border-stone-200/80 dark:border-stone-800 p-4 text-xs text-stone-600 dark:text-stone-400 space-y-1">
+                <p className="font-semibold text-stone-800 dark:text-stone-200 mb-1">
                   What to expect:
-                </h4>
-                <ul className="text-sm text-orange-700 dark:text-orange-300 space-y-1">
-                  <li>• Free 30-minute strategy consultation call</li>
-                  <li>• Personalized marketing audit & recommendations</li>
-                  <li>• Custom proposal with pricing & timeline</li>
-                  <li>• No obligation or pressure - just valuable insights</li>
-                </ul>
+                </p>
+                <p>· Free 30-minute strategy discovery call</p>
+                <p>· Quick audit of your current channels and creatives</p>
+                <p>· Clear scope, timeline, and zero obligation</p>
               </div>
 
-              {/* Submit Button */}
               <Button
                 type="submit"
+                size="lg"
                 disabled={
                   isSubmitting ||
                   !formData.name ||
                   !formData.email ||
                   !formData.message
                 }
-                className="w-full bg-orange-600 hover:bg-orange-700 text-white py-4 text-lg font-semibold rounded-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-[#1B6B3A] hover:bg-[#15552E] dark:bg-[#238249] dark:hover:bg-[#1B6B3A] text-white h-11 rounded-lg"
               >
                 {isSubmitting ? (
-                  <div className="flex items-center justify-center">
-                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
-                    Sending Message...
-                  </div>
+                  "Sending Request..."
                 ) : (
-                  <div className="flex items-center justify-center">
-                    <Send className="w-5 h-5 mr-2" />
-                    Send Free Consultation Request
-                  </div>
+                  <>
+                    <Send className="w-4 h-4 mr-1.5" />
+                    Send Consultation Request
+                  </>
                 )}
               </Button>
-
-              <p className="text-xs text-slate-500 dark:text-slate-400 text-center">
-                By submitting this form, you agree to receive communication from
-                Amritya Digital Marketing.
-              </p>
             </form>
           ) : (
-            /* Success State */
-            <div className="text-center py-8">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full mb-6">
-                <CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" />
+            <div className="text-center py-8 space-y-3">
+              <div className="inline-flex items-center justify-center w-12 h-12 bg-[#1B6B3A]/10 dark:bg-[#38A866]/15 rounded-full">
+                <CheckCircle className="w-6 h-6 text-[#1B6B3A] dark:text-[#38A866]" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
-                Request Sent Successfully! 🎉
+              <h3 className="text-xl font-semibold text-stone-950 dark:text-[#F4F1EA]">
+                Request Received
               </h3>
-              <p className="text-slate-600 dark:text-slate-300 mb-6 max-w-md mx-auto">
-                Thank you for your interest! I'll review your request and get
-                back to you within 24 hours with next steps.
+              <p className="text-sm text-stone-600 dark:text-stone-400 max-w-sm mx-auto">
+                Thank you for reaching out. I’ll review your goals and get back
+                to you within 24 hours.
               </p>
-              <div className="bg-gradient-to-r from-orange-50 to-green-50 dark:from-orange-900/20 dark:to-green-900/20 rounded-xl p-4">
-                <p className="text-sm text-slate-700 dark:text-slate-300">
-                  <strong>What's next:</strong> I'll send you a calendar link to
-                  schedule your free 30-minute strategy call where we can
-                  discuss your specific needs and goals.
-                </p>
-              </div>
             </div>
           )}
         </div>

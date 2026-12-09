@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Button } from "./ui/button";
-import { Badge } from "./ui/badge";
-import { Send, CheckCircle } from "lucide-react";
+import { Send, CheckCircle, Mail, Phone, MapPin } from "lucide-react";
 import { services } from "@/lib/utils";
 
 export function ContactSection() {
@@ -17,10 +16,8 @@ export function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
     setIsSubmitted(true);
 
-    // Reset form after 3 seconds
     setTimeout(() => {
       setIsSubmitted(false);
       setFormData({
@@ -30,13 +27,13 @@ export function ContactSection() {
         service: "",
         message: "",
       });
-    }, 3000);
+    }, 3500);
   };
 
   const handleInputChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >,
+    >
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -45,154 +42,221 @@ export function ContactSection() {
     }));
   };
 
+  const inputClass =
+    "w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 dark:border-stone-700 bg-[#FAF8F5] dark:bg-[#1C1C19] text-stone-900 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-[#E04D1F]/35 focus:border-[#E04D1F] transition-colors";
+
   return (
     <section
       id="contact"
-      className="py-20 bg-white dark:bg-slate-900 relative overflow-hidden mb-8 max-w-4xl mx-auto"
+      className="py-20 md:py-28 bg-[#FAF8F5] dark:bg-[#0F0F0E] border-t border-stone-200/80 dark:border-stone-800/80"
     >
-      {/* Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-1/4 right-1/4 w-80 h-80 bg-gradient-to-r from-lime-400/10 to-orange-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-gradient-to-r from-green-400/10 to-lime-500/10 rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="container mx-auto px-4 relative">
-        {/* Section Header */}
-        <div
-          className="text-center mb-16"
-          data-aos="fade-up"
-          data-aos-duration="800"
-        >
-          <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200 mb-4">
-            Let's Work Together
-          </Badge>
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6">
-            Ready to Transform Your
-            <span className="bg-orange-600 bg-clip-text text-transparent">
-              {" "}
-              Digital Presence?
-            </span>
-          </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
-            Let's discuss your goals and create a custom strategy that drives
-            real results.
-          </p>
-        </div>
-
-        {/*Contact Form */}
-        <div
-          className="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-lg border border-slate-200 dark:border-slate-700"
-          data-aos="fade-up"
-          data-aos-duration="800"
-          data-aos-delay="200"
-        >
-          {!isSubmitted ? (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:border-transparent transition-colors"
-                    placeholder="Your full name"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:border-transparent transition-colors"
-                    placeholder="your@email.com"
-                  />
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                    Contact
-                  </label>
-                  <input
-                    type="tel"
-                    name="contact"
-                    value={formData.contact}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:border-transparent transition-colors"
-                    placeholder="Your contact number"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                    Service Interested In
-                  </label>
-                  <select
-                    name="service"
-                    value={formData.service}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-lime-500 focus:border-transparent transition-colors"
-                  >
-                    <option value="">Select a service</option>
-                    {services.map((service) => (
-                      <option key={service.id} value={service.slug}>
-                        {service.title}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                  Message
-                </label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  rows={4}
-                  className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:border-transparent transition-colors resize-none"
-                  placeholder="Tell me about your business goals, current challenges, and what success looks like to you..."
-                ></textarea>
-              </div>
-
-              <Button
-                className={`w-full bg-green-700 hover:bg-green-800 text-white font-bold py-6 text-lg shadow-lg group-hover:shadow-2xl transition-all duration-300 relative overflow-hidden`}
-              >
-                {/* Shine effect */}
-                <div className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-[200%] transition-transform duration-1000"></div>
-
-                <span className="relative flex items-center justify-center gap-2">
-                  Send Message
-                  <Send className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Editorial Contact Info */}
+          <div className="lg:col-span-5 space-y-8" data-aos="fade-up">
+            <div className="space-y-4">
+              <p className="font-mono-num text-xs uppercase tracking-widest text-[#E04D1F] dark:text-[#F06437]">
+                06 / Get in Touch
+              </p>
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.025em] leading-[1.12] text-stone-950 dark:text-[#F4F1EA]">
+                Ready to grow your{" "}
+                <span className="font-serif-display italic font-normal text-[#E04D1F] dark:text-[#F06437]">
+                  digital presence?
                 </span>
-              </Button>
-            </form>
-          ) : (
-            <div className="text-center py-12">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 dark:bg-green-900/20 rounded-full mb-4">
-                <CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" />
-              </div>
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
-                Message Sent Successfully!
-              </h3>
-              <p className="text-slate-600 dark:text-slate-300 mb-4">
-                Thank you for reaching out. I'll review your information and get
-                back to you within 24 hours.
+              </h2>
+              <p className="text-base text-stone-600 dark:text-stone-400 leading-relaxed">
+                Share a bit about your business, goals, and timeline. I reply
+                to every inquiry within 24 hours with practical next steps.
               </p>
             </div>
-          )}
+
+            <div className="divide-y divide-stone-200/80 dark:divide-stone-800 border-y border-stone-200/80 dark:border-stone-800">
+              <a
+                href="mailto:paudelamrit2060@gmail.com"
+                className="py-4 flex items-center gap-4 group"
+              >
+                <div className="w-10 h-10 rounded-lg bg-white dark:bg-[#171715] border border-stone-200 dark:border-stone-800 flex items-center justify-center text-stone-600 dark:text-stone-400 group-hover:text-[#E04D1F] transition-colors">
+                  <Mail className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="text-xs text-stone-500 dark:text-stone-400 block">
+                    Email
+                  </span>
+                  <span className="text-sm font-medium text-stone-900 dark:text-stone-100 group-hover:text-[#E04D1F] transition-colors">
+                    paudelamrit2060@gmail.com
+                  </span>
+                </div>
+              </a>
+
+              <a
+                href="tel:+9779865846429"
+                className="py-4 flex items-center gap-4 group"
+              >
+                <div className="w-10 h-10 rounded-lg bg-white dark:bg-[#171715] border border-stone-200 dark:border-stone-800 flex items-center justify-center text-stone-600 dark:text-stone-400 group-hover:text-[#E04D1F] transition-colors">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="text-xs text-stone-500 dark:text-stone-400 block">
+                    Phone / WhatsApp
+                  </span>
+                  <span className="text-sm font-medium text-stone-900 dark:text-stone-100 group-hover:text-[#E04D1F] transition-colors font-mono-num">
+                    +977 9865846429
+                  </span>
+                </div>
+              </a>
+
+              <a
+                href="https://maps.app.goo.gl/icKGjmbH3DqCEVqRA"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-4 flex items-center gap-4 group"
+              >
+                <div className="w-10 h-10 rounded-lg bg-white dark:bg-[#171715] border border-stone-200 dark:border-stone-800 flex items-center justify-center text-stone-600 dark:text-stone-400 group-hover:text-[#E04D1F] transition-colors">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="text-xs text-stone-500 dark:text-stone-400 block">
+                    Location
+                  </span>
+                  <span className="text-sm font-medium text-stone-900 dark:text-stone-100 group-hover:text-[#E04D1F] transition-colors">
+                    New Baneshwor, Kathmandu 44600, Nepal
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          {/* Right Form Surface */}
+          <div
+            className="lg:col-span-7 bg-white dark:bg-[#141412] rounded-2xl p-7 sm:p-10 border border-stone-200/90 dark:border-stone-800"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            {!isSubmitted ? (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-medium uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-2"
+                    >
+                      Full Name *
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      required
+                      className={inputClass}
+                      placeholder="Your full name"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-medium uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-2"
+                    >
+                      Email Address *
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      required
+                      className={inputClass}
+                      placeholder="you@company.com"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      htmlFor="contact-phone"
+                      className="block text-xs font-medium uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-2"
+                    >
+                      Phone Number
+                    </label>
+                    <input
+                      id="contact-phone"
+                      type="tel"
+                      name="contact"
+                      value={formData.contact}
+                      onChange={handleInputChange}
+                      className={inputClass}
+                      placeholder="+977 98XXXXXXXX"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="contact-service"
+                      className="block text-xs font-medium uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-2"
+                    >
+                      Service Interested In
+                    </label>
+                    <select
+                      id="contact-service"
+                      name="service"
+                      value={formData.service}
+                      onChange={handleInputChange}
+                      className={inputClass}
+                    >
+                      <option value="">Select a service</option>
+                      {services.map((service) => (
+                        <option key={service.id} value={service.slug}>
+                          {service.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-medium uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-2"
+                  >
+                    Project Details
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    rows={4}
+                    className={`${inputClass} resize-none`}
+                    placeholder="Tell me about your business goals, current challenges, and what success looks like..."
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full bg-[#1B6B3A] hover:bg-[#15552E] dark:bg-[#238249] dark:hover:bg-[#1B6B3A] text-white h-12 text-sm sm:text-base font-medium rounded-lg"
+                >
+                  Send Message
+                  <Send className="w-4 h-4 ml-1.5" />
+                </Button>
+              </form>
+            ) : (
+              <div className="text-center py-12 space-y-3">
+                <div className="inline-flex items-center justify-center w-12 h-12 bg-[#1B6B3A]/10 dark:bg-[#38A866]/15 rounded-full">
+                  <CheckCircle className="w-6 h-6 text-[#1B6B3A] dark:text-[#38A866]" />
+                </div>
+                <h3 className="text-xl font-semibold text-stone-950 dark:text-[#F4F1EA]">
+                  Message Sent
+                </h3>
+                <p className="text-sm text-stone-600 dark:text-stone-400 max-w-md mx-auto">
+                  Thank you for reaching out. I’ll review your note and get back
+                  to you within 24 hours.
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>
